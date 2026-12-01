@@ -13,6 +13,28 @@ export default defineConfig(
         "warn",
         { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
       ],
+      "@typescript-eslint/naming-convention": [
+        "error",
+
+        // Methods and functions: camelCase
+        { selector: ["method", "function"], format: ["camelCase"] },
+
+        // Variables: camelCase, UPPER_CASE for constants, PascalCase for
+        // variables holding a class/constructor
+        {
+          selector: "variable",
+          format: ["camelCase", "UPPER_CASE", "PascalCase"],
+          leadingUnderscore: "allow",
+        },
+        {
+          selector: "parameter",
+          format: ["camelCase"],
+          leadingUnderscore: "allow",
+        },
+
+        // Classes, interfaces, type aliases, enums, type parameters: PascalCase
+        { selector: "typeLike", format: ["PascalCase"] },
+      ],
       curly: "error",
       "padding-line-between-statements": [
         "error",
