@@ -1,7 +1,7 @@
 import type { InputName } from "../../utilities/input.ts";
 import { numbers } from "../../utilities/input.ts";
 
-export const inputName: InputName = "Test";
+export const inputName: InputName = "Actual";
 
 export function partOne(input: string) {
   return getFrequencyBy(numbers(input), "most");
@@ -21,13 +21,7 @@ function getFrequencyBy(
 
   // Build unsorted map of frequency
   numbers.forEach((n) => {
-    const curr = numberMap.get(n);
-
-    if (curr !== undefined) {
-      numberMap.set(n, curr + 1);
-    } else {
-      numberMap.set(n, 1);
-    }
+    numberMap.set(n, (numberMap.get(n) ?? 0) + 1);
   });
 
   const sortAlg = frequency === "most" ? descendingSort : ascendingSort;
