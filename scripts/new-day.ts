@@ -21,18 +21,16 @@ if (existsSync(dir)) {
 
 mkdirSync(dir, { recursive: true });
 
-const template = `import { Problem } from "../../utilities/Problem.ts";
+const template = `import type { InputName } from "../../utilities/input.ts";
 
-export class ${name} extends Problem {
-    protected override readonly inputName = "Test";
+export const inputName: InputName = "Test";
 
-    partOne() {
-        return "Not implemented";
-    }
+export function partOne(_input: string) {
+  return "Not implemented";
+}
 
-    partTwo() {
-        return "Not implemented";
-    }
+export function partTwo(_input: string) {
+  return "Not implemented";
 }
 `;
 

@@ -1,57 +1,50 @@
-import { Problem } from "../../utilities/Problem.ts";
+import type { InputName } from "../../utilities/input.ts";
+import { numbers } from "../../utilities/input.ts";
+
+export const inputName: InputName = "Test";
+
+export function partOne(input: string) {
+  return getFrequencyBy(numbers(input), "most");
+}
+
+export function partTwo(input: string) {
+  return getFrequencyBy(numbers(input), "least");
+}
 
 type SetItem = [number, number];
 
-export class Day01Problem extends Problem {
-  protected override readonly inputName = "Test";
+function getFrequencyBy(
+  numbers: number[],
+  frequency: "most" | "least",
+): number {
+  const numberMap = new Map<number, number>();
 
-  private numbers: number[];
+  // Build unsorted map of frequency
+  numbers.forEach((n) => {
+    const curr = numberMap.get(n);
 
-  constructor() {
-    super();
+    if (curr !== undefined) {
+      numberMap.set(n, curr + 1);
+    } else {
+      numberMap.set(n, 1);
+    }
+  });
 
-    this.numbers = this.getInputNumberList();
-  }
+  const sortAlg = frequency === "most" ? descendingSort : ascendingSort;
 
-  partOne() {
-    return this.getFrequencyBy("most");
-  }
+  // Sort map for given frequency requirement, take the top 3 and multiply them together for result
+  const result = [...numberMap]
+    .sort(sortAlg)
+    .slice(0, 3)
+    .reduce((agg, curr) => agg * curr[0], 1);
 
-  partTwo() {
-    return this.getFrequencyBy("least");
-  }
+  return result;
+}
 
-  private getFrequencyBy(frequency: "most" | "least"): number {
-    const numberMap = new Map<number, number>();
+function ascendingSort(a: SetItem, b: SetItem): number {
+  return a[1] - b[1];
+}
 
-    // Build unsorted map of frequency
-    this.numbers.forEach((n) => {
-      const curr = numberMap.get(n);
-
-      if (curr !== undefined) {
-        numberMap.set(n, curr + 1);
-      } else {
-        numberMap.set(n, 1);
-      }
-    });
-
-    const sortAlg =
-      frequency === "most" ? this.descendingSort : this.ascendingSort;
-
-    // Sort map for given frequency requirement, take the top 3 and multiply them together for result
-    const result = [...numberMap]
-      .sort(sortAlg)
-      .slice(0, 3)
-      .reduce((agg, curr) => agg * curr[0], 1);
-
-    return result;
-  }
-
-  private ascendingSort(a: SetItem, b: SetItem): number {
-    return a[1] - b[1];
-  }
-
-  private descendingSort(a: SetItem, b: SetItem): number {
-    return b[1] - a[1];
-  }
+function descendingSort(a: SetItem, b: SetItem): number {
+  return b[1] - a[1];
 }
